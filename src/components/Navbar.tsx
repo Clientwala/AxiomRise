@@ -1,0 +1,110 @@
+"use client";
+
+import { useState, useEffect } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { Menu, X } from "lucide-react";
+import styles from "./Navbar.module.css";
+
+export default function Navbar() {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 50);
+    };
+
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const navLinks = [
+    { name: "Home", href: "#home" },
+    { name: "About Us", href: "#about" },
+    { name: "Services", href: "#services" },
+    { name: "Industries", href: "#industries" },
+    { name: "Contact Us", href: "#contact" },
+  ];
+
+  const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const element = document.querySelector(href);
+    if (element) {
+      window.scrollTo({
+        top: element.getBoundingClientRect().top + window.scrollY - 80,
+        behavior: "smooth",
+      });
+    }
+  };
+
+  return (
+    <nav className={`${styles.navbar} ${scrolled ? styles.scrolled : ""}`}>
+      <div className={`container ${styles.navContainer}`}>
+        
+        {/* Left Side: Logo */}
+        <Link href="#home" onClick={(e) => handleScrollTo(e, "#home")} className={styles.logoWrapper}>
+          <div className={styles.logoImageWrapper}>
+            <Image src="/logo.png" alt="AxiomRise Logo" width={50} height={50} className={styles.logoImage} />
+          </div>
+          <div className={styles.logoTextWrapper}>
+            <span className={styles.brandName}>AxiomRise</span>
+            <span className={styles.brandTagline}>IT CONSULTING AND SERVICES</span>
+          </div>
+        </Link>
+
+        {/* Right Side: Nav Links (Desktop) */}
+        <div className={styles.navLinks}>
+          {navLinks.map((link) => (
+            <a
+              key={link.name}
+              href={link.href}
+              onClick={(e) => handleScrollTo(e, link.href)}
+              className={styles.navLink}
+            >
+              {link.name}
+            </a>
+          ))}
+          <a
+            href="#contact"
+            onClick={(e) => handleScrollTo(e, "#contact")}
+            className={styles.ctaButton}
+          >
+            Get In Touch
+          </a>
+        </div>
+
+        {/* Mobile Menu Icon */}
+        <button
+          className={styles.mobileMenuBtn}
+          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle mobile menu"
+        >
+          {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
+        </button>
+      </div>
+
+      {/* Mobile Menu Droplink */}
+      <div className={`${styles.mobileMenu} ${mobileMenuOpen ? styles.mobileMenuOpen : ""}`}>
+        {navLinks.map((link) => (
+          <a
+            key={link.name}
+            href={link.href}
+            onClick={(e) => handleScrollTo(e, link.href)}
+            className={styles.mobileNavLink}
+          >
+            {link.name}
+          </a>
+        ))}
+        <a
+          href="#contact"
+          onClick={(e) => handleScrollTo(e, "#contact")}
+          className={styles.mobileCtaButton}
+        >
+          Get In Touch
+        </a>
+      </div>
+    </nav>
+  );
+}

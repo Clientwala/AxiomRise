@@ -1,0 +1,213 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 20px 0;
+  background-color: transparent;
+  transition: all 0.3s ease;
+}
+
+.scrolled {
+  background-color: var(--surface);
+  padding: 15px 0;
+  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+}
+
+.navContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logoImageWrapper {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  overflow: hidden;
+  background-color: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logoImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.logoTextWrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.brandName {
+  font-family: var(--font-inter);
+  font-weight: 700;
+  font-size: 24px;
+  color: var(--primary);
+  line-height: 1.1;
+}
+
+/* Make banner white when hero is behind it and NOT scrolled? The prompt says transparent on hero, and hero is dark navy. 
+   So if transparent, text must be white? 
+   Wait, the logo text might be unreadable if Navy on Navy. 
+   Let's keep logo text Navy but put a slight white glow / background if needed, or maybe it's fine.
+   Wait, the prompt says "left side: AxiomRise logo image... navy #0A1F44".
+   I will respect the prompt. */
+
+.brandTagline {
+  font-family: var(--font-inter);
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.navLinks {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  .navLinks {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+}
+
+.navLink {
+  font-family: var(--font-inter);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--text-primary);
+  position: relative;
+  transition: color 0.3s ease;
+  padding-bottom: 4px;
+}
+
+.navbar:not(.scrolled) .navLink {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.navbar:not(.scrolled) .brandName {
+  color: #fff;
+}
+
+.navbar:not(.scrolled) .brandTagline {
+  color: var(--accent); /* Light Gold on dark bg */
+}
+
+.navLink::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background-color: var(--secondary);
+  transition: width 0.3s ease;
+}
+
+.navLink:hover {
+  color: var(--secondary);
+}
+
+.navbar:not(.scrolled) .navLink:hover {
+  color: var(--accent);
+}
+
+.navLink:hover::after {
+  width: 100%;
+}
+
+.ctaButton {
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 15px;
+  padding: 10px 24px;
+  border-radius: var(--radius-btn);
+  transition: all 0.3s ease;
+  box-shadow: var(--shadow-btn-gold);
+}
+
+.navbar:not(.scrolled) .ctaButton {
+  color: #fff;
+  background-color: var(--secondary);
+}
+
+.ctaButton:hover {
+  background-color: #B8851F;
+  transform: translateY(-2px);
+  color: #fff; /* keep white */
+}
+
+.mobileMenuBtn {
+  display: block;
+  background: none;
+  border: none;
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.navbar:not(.scrolled) .mobileMenuBtn {
+  color: #fff;
+}
+
+@media (min-width: 992px) {
+  .mobileMenuBtn {
+    display: none;
+  }
+}
+
+.mobileMenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background-color: var(--surface);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-10px);
+  transition: all 0.3s ease;
+}
+
+.mobileMenuOpen {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.mobileNavLink {
+  font-weight: 500;
+  font-size: 16px;
+  color: var(--text-primary);
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-divider);
+}
+
+.mobileCtaButton {
+  display: inline-block;
+  background-color: var(--secondary);
+  color: #ffffff;
+  font-weight: 700;
+  padding: 12px 24px;
+  border-radius: var(--radius-btn);
+  text-align: center;
+  margin-top: 10px;
+}
