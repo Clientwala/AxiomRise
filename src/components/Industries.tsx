@@ -1,27 +1,50 @@
+"use client";
+
+import React, { useRef, useState } from "react";
+import Image from "next/image";
 import styles from "./Industries.module.css";
 import { Store, Cross, Factory, Truck, ShieldCheck } from "lucide-react";
 
 export default function Industries() {
+  const cardsRef = useRef<HTMLDivElement>(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!cardsRef.current) return;
+    const rect = cardsRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    setMousePos({ x, y });
+  };
+
   const industries = [
     {
-      icon: <Store size={48} />,
-      title: "Retail",
-      tagline: "POS systems, inventory & customer tech"
-    },
-    {
-      icon: <Cross size={48} />,
+      icon: <Cross size={40} />,
       title: "Healthcare",
-      tagline: "Secure patient data & clinic IT infrastructure"
+      tagline: "Secure patient data & clinic IT infrastructure",
+      image: "/asset/healthcare animation.jpg",
+      spanClass: styles.span2
     },
     {
-      icon: <Factory size={48} />,
+      icon: <Store size={40} />,
+      title: "Retail",
+      tagline: "POS systems, inventory & customer tech",
+      image: "/asset/tech store animation.png",
+      spanClass: styles.span1
+    },
+    {
+      icon: <Factory size={40} />,
       title: "Manufacturing",
-      tagline: "OT/IT integration & operational systems"
+      tagline: "OT/IT integration & operational systems",
+      image: "/asset/manufacturing animation.jpg",
+      spanClass: styles.span1
     },
     {
-      icon: <Truck size={48} />,
+      icon: <Truck size={40} />,
       title: "Logistics",
-      tagline: "Fleet tracking, WMS & supply chain tech"
+      tagline: "Fleet tracking, WMS & supply chain tech",
+      image: "/asset/logistic animation.jpg",
+      spanClass: styles.span2
     }
   ];
 
@@ -38,27 +61,45 @@ export default function Industries() {
           </p>
         </div>
         
-        {/* Grid */}
-        <div className={styles.grid}>
+        {/* Adaptive Bento Grid with Spotlight tracking */}
+        <div 
+          className={styles.bentoGrid} 
+          ref={cardsRef} 
+          onMouseMove={handleMouseMove}
+          style={{ '--mouse-x': `${mousePos.x}px`, '--mouse-y': `${mousePos.y}px` } as React.CSSProperties}
+        >
+          {/* Spotlight element trailing mouse */}
+          <div className={styles.spotlight}></div>
+
           {industries.map((industry, index) => (
             <div 
               key={index} 
-              className={`${styles.card} animate-fade-in-up`}
-              style={{ animationDelay: `${index * 100}ms` }}
+              className={`${styles.bentoCard} ${industry.spanClass} animate-fade-in-up`}
+              style={{ animationDelay: `${index * 150}ms` }}
             >
-              <div className={styles.overlay}></div>
               
-              {/* Subtle Pattern Background using simple CSS gradient */}
-              <div className={styles.patternBg}></div>
-              
-              <div className={styles.content}>
+              <div className={styles.cardContent}>
                 <div className={styles.iconWrapper}>
                   {industry.icon}
                 </div>
-                <h3>{industry.title}</h3>
-                <p className={styles.tagline}>{industry.tagline}</p>
-                <div className={styles.goldLine}></div>
+                <div className={styles.textStack}>
+                  <h3>{industry.title}</h3>
+                  <p className={styles.tagline}>{industry.tagline}</p>
+                </div>
               </div>
+
+              {/* Reveal Image Mask */}
+              <div className={styles.revealImageWrapper}>
+                <div className={styles.imageOverlay}></div>
+                <Image 
+                  src={industry.image} 
+                  alt={`${industry.title} IT Solutions`}
+                  fill
+                  style={{ objectFit: 'cover' }}
+                  className={styles.revealImage}
+                />
+              </div>
+
             </div>
           ))}
         </div>
