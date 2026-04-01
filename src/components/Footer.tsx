@@ -12,9 +12,9 @@ export default function Footer() {
           <div className={styles.col}>
             <div className={styles.logoWrapper}>
               <div className={styles.logoImageWrapper}>
-                <Image src="/logo.png" alt="AxiomRise Logo" width={40} height={40} className={styles.logoImage} />
+                <Image src="/logo.png" alt="Axiom Rise Logo" width={150} height={150} unoptimized className={styles.logoImage} />
               </div>
-              <span className={styles.brandName}>AxiomRise</span>
+              <span className={styles.brandName}>Axiom Rise</span>
             </div>
             <p className={styles.tagline}>Your Trusted IT Partner for SMEs in Singapore</p>
             <div className={styles.sgInc}>

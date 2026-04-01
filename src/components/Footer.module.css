@@ -27,8 +27,8 @@
 }
 
 .logoImageWrapper {
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   background-color: #fff;
   border-radius: 50%;
   overflow: hidden;
@@ -148,7 +148,11 @@
 
 @media (max-width: 600px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+  .col:nth-child(1), .col:nth-child(4) {
+    grid-column: 1 / -1;
   }
   .bottomContainer {
     flex-direction: column;

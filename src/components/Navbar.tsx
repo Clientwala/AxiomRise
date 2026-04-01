@@ -46,10 +46,10 @@ export default function Navbar() {
         {/* Left Side: Logo */}
         <Link href="#home" onClick={(e) => handleScrollTo(e, "#home")} className={styles.logoWrapper}>
           <div className={styles.logoImageWrapper}>
-            <Image src="/logo.png" alt="AxiomRise Logo" width={50} height={50} className={styles.logoImage} />
+            <Image src="/logo.png" alt="Axiom Rise Logo" width={150} height={150} unoptimized className={styles.logoImage} />
           </div>
           <div className={styles.logoTextWrapper}>
-            <span className={styles.brandName}>AxiomRise</span>
+            <span className={styles.brandName}>Axiom Rise</span>
             <span className={styles.brandTagline}>IT CONSULTING AND SERVICES</span>
           </div>
         </Link>

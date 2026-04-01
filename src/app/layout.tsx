@@ -8,9 +8,49 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AxiomRise | IT Consulting & Services Singapore",
-  description: "We help SMEs and IT companies in Singapore and ASEAN modernize and secure their IT environment through practical, human-centered technology services.",
+  title: "Axiom Rise | IT Consulting & Managed Services in Singapore",
+  description: "Axiom Rise is a trusted IT partner for SMEs in Singapore and ASEAN. We specialize in IT Resource Augmentation, Managed Services, and IT Helpdesk Support.",
+  keywords: ["IT Consulting Singapore", "Managed IT Services", "IT Resource Augmentation", "SME IT Support Singapore", "Cybersecurity Singapore", "Axiom Rise", "AxiomRise"],
+  authors: [{ name: "Axiom Rise Pte. Ltd." }],
+  creator: "Axiom Rise",
+  publisher: "Axiom Rise Pte. Ltd.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
+  },
+  openGraph: {
+    type: "website",
+    locale: "en_SG",
+    url: "https://axiomrise.sg",
+    title: "Axiom Rise | IT Consulting & Managed Services",
+    description: "Empowering SMEs with Intelligent IT Solutions. IT Resource Augmentation, IT Support, and Managed Services tailored for you.",
+    siteName: "Axiom Rise",
+    images: [{
+      url: "/logo.png",
+      width: 800,
+      height: 600,
+      alt: "Axiom Rise Logo"
+    }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Axiom Rise | IT Consulting & Managed Services",
+    description: "Empowering SMEs in Singapore with practical, human-centered technology services.",
+    images: ["/logo.png"],
+  },
+  alternates: {
+    canonical: 'https://axiomrise.sg',
+  },
 };
+
+import CookieBanner from "@/components/CookieBanner";
 
 export default function RootLayout({
   children,
@@ -19,7 +59,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable}`}>
-      <body>{children}</body>
+      <body>
+        {children}
+        <CookieBanner />
+      </body>
     </html>
   );
 }

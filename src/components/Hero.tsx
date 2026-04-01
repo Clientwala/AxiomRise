@@ -1,5 +1,5 @@
 import styles from "./Hero.module.css";
-import { ChevronDown, Building2, Globe2, Users2 } from "lucide-react";
+import { Building2, Globe2, Users2 } from "lucide-react";
 
 export default function Hero() {
   return (
@@ -50,11 +50,7 @@ export default function Hero() {
         </div>
       </div>
       
-      <div className={styles.scrollIndicator}>
-        <a href="#about" aria-label="Scroll down">
-          <ChevronDown size={32} className={styles.bouncingChevron} />
-        </a>
-      </div>
+      
     </section>
   );
 }
