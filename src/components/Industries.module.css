@@ -181,6 +181,24 @@
   padding: 50px;
   box-shadow: 0 10px 30px rgba(201, 150, 44, 0.2);
   color: #fff;
+  overflow: hidden; /* Constrains the light flare */
+}
+
+/* High-End Corporate Glare Reflection */
+.banner::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%; 
+  width: 50%; height: 100%;
+  background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.15) 50%, rgba(255,255,255,0) 100%);
+  transform: skewX(-25deg);
+  animation: corporateGlare 7s cubic-bezier(0.25, 1, 0.5, 1) infinite;
+}
+
+@keyframes corporateGlare {
+  0% { left: -100%; }
+  20% { left: 200%; } /* Swift flare across */
+  100% { left: 200%; } /* Long pause between sweeps */
 }
 
 .bannerContent {

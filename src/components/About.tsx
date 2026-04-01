@@ -1,8 +1,25 @@
+"use client";
+
+import React, { useState } from "react";
 import styles from "./About.module.css";
 import { Target, Compass } from "lucide-react";
 import Image from "next/image";
 
 export default function About() {
+  const [tiltVision, setTiltVision] = useState({ x: 0, y: 0 });
+  const [tiltMission, setTiltMission] = useState({ x: 0, y: 0 });
+
+  const handleTilt = (e: React.MouseEvent<HTMLDivElement>, setter: typeof setTiltVision) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    // Calculate max tilt of 10 degrees
+    const rotateX = -(y / rect.height) * 20; 
+    const rotateY = (x / rect.width) * 20;
+    setter({ x: rotateX, y: rotateY });
+  };
+
+  const resetTilt = (setter: typeof setTiltVision) => setter({ x: 0, y: 0 });
   return (
     <section id="about" className={styles.aboutSection}>
       <div className={`container ${styles.aboutContainer}`}>
@@ -20,7 +37,12 @@ export default function About() {
 
             <div className={styles.cardsWrapper}>
               {/* Vision Card */}
-              <div className={`${styles.aboutCard} ${styles.visionCard}`}>
+              <div 
+                className={`${styles.aboutCard} ${styles.visionCard} ${tiltVision.x || tiltVision.y ? styles.cardActive : ''}`}
+                onMouseMove={(e) => handleTilt(e, setTiltVision)}
+                onMouseLeave={() => resetTilt(setTiltVision)}
+                style={{ transform: `perspective(1000px) rotateX(${tiltVision.x}deg) rotateY(${tiltVision.y}deg) ${tiltVision.x || tiltVision.y ? 'scale3d(1.02, 1.02, 1.02)' : ''}` }}
+              >
                 <div className={styles.cardHeader}>
                   <Target className={styles.visionIcon} size={18} />
                   <span className={styles.cardLabelVision}>OUR VISION</span>
@@ -31,7 +53,12 @@ export default function About() {
               </div>
 
               {/* Mission Card */}
-              <div className={`${styles.aboutCard} ${styles.missionCard}`}>
+              <div 
+                className={`${styles.aboutCard} ${styles.missionCard} ${tiltMission.x || tiltMission.y ? styles.cardActive : ''}`}
+                onMouseMove={(e) => handleTilt(e, setTiltMission)}
+                onMouseLeave={() => resetTilt(setTiltMission)}
+                style={{ transform: `perspective(1000px) rotateX(${tiltMission.x}deg) rotateY(${tiltMission.y}deg) ${tiltMission.x || tiltMission.y ? 'scale3d(1.02, 1.02, 1.02)' : ''}` }}
+              >
                 <div className={styles.cardHeader}>
                   <Compass className={styles.missionIcon} size={18} />
                   <span className={styles.cardLabelMission}>OUR MISSION</span>
@@ -46,6 +73,14 @@ export default function About() {
           {/* Right Column */}
           <div className={`${styles.rightColumn} animate-fade-in-up`} style={{ animationDelay: "200ms" }}>
             <div className={styles.visualWrapper}>
+              
+              {/* Aurora Borealis Background Effect */}
+              <div className={styles.auroraWrapper}>
+                <div className={`${styles.orb} ${styles.orb1}`}></div>
+                <div className={`${styles.orb} ${styles.orb2}`}></div>
+                <div className={`${styles.orb} ${styles.orb3}`}></div>
+              </div>
+
               <div className={styles.photoContainer}>
                 <Image 
                   src="/asset/premium_photo-1661877737564-3dfd7282efcb.avif" 

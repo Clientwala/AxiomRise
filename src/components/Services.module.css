@@ -30,34 +30,36 @@
   background-color: var(--surface);
   border-radius: var(--radius-card);
   padding: 40px 30px;
-  box-shadow: var(--shadow-card);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
   position: relative;
   display: flex;
   flex-direction: column;
   height: 100%;
+  z-index: 1;
+  border: 1px solid transparent;
 }
 
-.card::before {
+/* Gradient Drawn Border Outline */
+.card::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background-color: var(--secondary);
-  border-top-left-radius: var(--radius-card);
-  border-top-right-radius: var(--radius-card);
+  top: -2px; left: -2px; right: -2px; bottom: -2px;
+  background: linear-gradient(135deg, var(--secondary) 0%, rgba(201, 150, 44, 0.1) 40%, rgba(10, 31, 68, 0.1) 60%, var(--primary) 100%);
+  border-radius: calc(var(--radius-card) + 2px);
+  z-index: -1;
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.5s ease;
 }
 
+/* High Contrast Hover Switch */
 .card:hover {
-  transform: translateY(-6px);
-  box-shadow: var(--shadow-card-hover);
+  transform: translateY(-10px);
+  background-color: var(--primary);
+  box-shadow: 0 30px 60px rgba(10, 31, 68, 0.15);
 }
 
-.card:hover::before {
+.card:hover::after {
   opacity: 1;
 }
 
@@ -70,10 +72,12 @@
   align-items: center;
   justify-content: center;
   margin-bottom: 24px;
+  transition: background 0.4s ease;
 }
 
 .iconGold {
   color: var(--secondary);
+  transition: color 0.4s ease;
 }
 
 .tagPill {
@@ -86,11 +90,13 @@
   border-radius: 50px;
   margin-bottom: 16px;
   align-self: flex-start;
+  transition: all 0.4s ease;
 }
 
 .card h3 {
   margin-bottom: 16px;
   font-size: 22px;
+  transition: color 0.4s ease;
 }
 
 .cardDesc {
@@ -99,7 +105,15 @@
   line-height: 1.6;
   flex-grow: 1;
   margin-bottom: 24px;
+  transition: color 0.4s ease;
 }
+
+/* Hover Content Switches */
+.card:hover h3 { color: #fff; }
+.card:hover .cardDesc { color: rgba(255, 255, 255, 0.8); }
+.card:hover .tagPill { background-color: rgba(255,255,255,0.1); color: var(--secondary); }
+.card:hover .iconArea { background-color: rgba(255,255,255,0.05); }
+.card:hover .iconGold { color: #fff; }
 
 .cardLink {
   color: var(--secondary);
@@ -162,6 +176,21 @@
   padding: 16px 20px;
   border-radius: var(--radius-card);
   border-left: 4px solid var(--secondary);
+  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: default;
+}
+
+.stepDimmed {
+  opacity: 0.3;
+  transform: scale(0.98);
+  filter: grayscale(1);
+}
+
+.stepItem:not(.stepDimmed):hover {
+  transform: scale(1.03) translateX(10px);
+  background: rgba(255, 255, 255, 0.1);
+  border-left-width: 8px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
 }
 
 .stepNum {
@@ -188,7 +217,43 @@
   position: relative;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: -20px 20px 0px rgba(201, 150, 44, 0.2);
+  padding: 3px; /* Creates the border width */
+  box-shadow: -20px 20px 0px rgba(201, 150, 44, 0.2); /* Restored overlapping card stack look */
+  background-color: var(--primary);
+  isolation: isolate;
+}
+
+/* Spinning Laser Core */
+.tracingCore {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(
+    from 0deg, 
+    transparent 50%, 
+    rgba(78, 205, 196, 0.4) 80%, 
+    var(--secondary) 100%
+  );
+  transform-origin: center;
+  transform: translate(-50%, -50%);
+  animation: traceSpin 1.5s linear infinite; /* Ultra-fast trace tracking */
+  z-index: -1;
+}
+
+@keyframes traceSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Inner masking protecting the image */
+.tracingInner {
+  border-radius: 13px;
+  overflow: hidden;
+  height: 100%;
+  width: 100%;
+  background-color: var(--surface);
+  position: relative;
+  z-index: 1;
 }
 
 .isometricImg {

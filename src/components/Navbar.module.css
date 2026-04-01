@@ -153,11 +153,15 @@
 }
 
 .mobileMenuBtn {
-  display: block;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
   background: none;
   border: none;
   color: var(--primary);
   cursor: pointer;
+  padding: 8px;
+  z-index: 1010;
 }
 
 .navbar:not(.scrolled) .mobileMenuBtn {
@@ -166,7 +170,7 @@
 
 @media (min-width: 992px) {
   .mobileMenuBtn {
-    display: none;
+    display: none !important;
   }
 }
 

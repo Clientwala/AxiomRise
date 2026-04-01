@@ -1,8 +1,12 @@
+"use client";
+
+import React, { useState } from "react";
 import styles from "./Services.module.css";
 import { Users, Headset, Server, ArrowRight } from "lucide-react";
 import Image from "next/image";
 
 export default function Services() {
+  const [hoveredStep, setHoveredStep] = useState<number | null>(null);
   const services = [
     {
       icon: <Users size={28} className={styles.iconGold} />,
@@ -68,31 +72,35 @@ export default function Services() {
             <h3 className={styles.approachTitle}>We Start With Flexibility, Then Grow With You</h3>
             
             <div className={styles.stepsList}>
-              <div className={styles.stepItem}>
-                <div className={styles.stepNum}>1</div>
-                <div className={styles.stepText}>Flexible IT Resource Augmentation</div>
-              </div>
-              
-              <div className={styles.stepItem}>
-                <div className={styles.stepNum}>2</div>
-                <div className={styles.stepText}>Managed Operations</div>
-              </div>
-              
-              <div className={styles.stepItem}>
-                <div className={styles.stepNum}>3</div>
-                <div className={styles.stepText}>Cross-sell Opportunities</div>
-              </div>
+              {[
+                "Flexible IT Resource Augmentation",
+                "Managed Operations",
+                "Cross-sell Opportunities"
+              ].map((stepText, idx) => (
+                <div 
+                  key={idx}
+                  className={`${styles.stepItem} ${hoveredStep !== null && hoveredStep !== idx ? styles.stepDimmed : ''}`}
+                  onMouseEnter={() => setHoveredStep(idx)}
+                  onMouseLeave={() => setHoveredStep(null)}
+                >
+                  <div className={styles.stepNum}>{idx + 1}</div>
+                  <div className={styles.stepText}>{stepText}</div>
+                </div>
+              ))}
             </div>
           </div>
           
           <div className={styles.approachVisual}>
-            <Image 
-              src="/asset/26764738_2109.i121.024.S.m005.c13.isometric devops illustration.jpg" 
-              alt="Isometric Devops Illustration" 
-              width={600} 
-              height={500} 
-              className={styles.isometricImg}
-            />
+            <div className={styles.tracingCore}></div>
+            <div className={styles.tracingInner}>
+              <Image 
+                src="/asset/26764738_2109.i121.024.S.m005.c13.isometric devops illustration.jpg" 
+                alt="Isometric Devops Illustration" 
+                width={600} 
+                height={500} 
+                className={styles.isometricImg}
+              />
+            </div>
           </div>
         </div>
       </div>
