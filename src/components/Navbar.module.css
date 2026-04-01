@@ -10,9 +10,12 @@
 }
 
 .scrolled {
-  background-color: var(--surface);
+  background-color: rgba(10, 31, 68, 0.95); /* Deep Navy Glass */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 15px 0;
-  box-shadow: 0 2px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05); /* Sleek glass edge */
 }
 
 .navContainer {
@@ -53,17 +56,10 @@
   font-family: var(--font-inter);
   font-weight: 700;
   font-size: 24px;
-  color: var(--primary);
+  color: #ffffff;
   line-height: 1.1;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5); /* extra pop */
 }
-
-/* Make banner white when hero is behind it and NOT scrolled? The prompt says transparent on hero, and hero is dark navy. 
-   So if transparent, text must be white? 
-   Wait, the logo text might be unreadable if Navy on Navy. 
-   Let's keep logo text Navy but put a slight white glow / background if needed, or maybe it's fine.
-   Wait, the prompt says "left side: AxiomRise logo image... navy #0A1F44".
-   I will respect the prompt. */
-
 .brandTagline {
   font-family: var(--font-inter);
   font-size: 9px;
@@ -89,22 +85,10 @@
   font-family: var(--font-inter);
   font-weight: 500;
   font-size: 15px;
-  color: var(--text-primary);
+  color: rgba(255, 255, 255, 0.9);
   position: relative;
   transition: color 0.3s ease;
   padding-bottom: 4px;
-}
-
-.navbar:not(.scrolled) .navLink {
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.navbar:not(.scrolled) .brandName {
-  color: #fff;
-}
-
-.navbar:not(.scrolled) .brandTagline {
-  color: var(--accent); /* Light Gold on dark bg */
 }
 
 .navLink::after {
@@ -115,14 +99,18 @@
   width: 0;
   height: 2px;
   background-color: var(--secondary);
-  transition: width 0.3s ease;
+  transition: width 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.activeLink {
+  color: var(--accent) !important;
+}
+
+.activeLink::after {
+  width: 100%;
 }
 
 .navLink:hover {
-  color: var(--secondary);
-}
-
-.navbar:not(.scrolled) .navLink:hover {
   color: var(--accent);
 }
 
@@ -141,11 +129,6 @@
   box-shadow: var(--shadow-btn-gold);
 }
 
-.navbar:not(.scrolled) .ctaButton {
-  color: #fff;
-  background-color: var(--secondary);
-}
-
 .ctaButton:hover {
   background-color: #B8851F;
   transform: translateY(-2px);
@@ -158,14 +141,10 @@
   justify-content: center;
   background: none;
   border: none;
-  color: var(--primary);
+  color: #ffffff;
   cursor: pointer;
   padding: 8px;
   z-index: 1010;
-}
-
-.navbar:not(.scrolled) .mobileMenuBtn {
-  color: #fff;
 }
 
 @media (min-width: 992px) {

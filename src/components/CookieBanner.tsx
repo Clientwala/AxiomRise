@@ -6,6 +6,12 @@ import { Info } from "lucide-react";
 
 export default function CookieBanner() {
   const [isVisible, setIsVisible] = useState(false);
+  const [showCustomize, setShowCustomize] = useState(false);
+  const [preferences, setPreferences] = useState({
+    essential: true, // Cannot toggle
+    analytics: true,
+    functional: true
+  });
 
   useEffect(() => {
     // Check if user already gave or declined consent
@@ -51,49 +57,114 @@ export default function CookieBanner() {
     };
   };
 
-  const handleAction = async (consentGiven: boolean) => {
-    // Hide UI immediately for better UX
+  const handleAction = async (consentGiven: boolean | 'custom') => {
     setIsVisible(false);
-    localStorage.setItem("axiomrise_cookie_consent", consentGiven ? "accepted" : "declined");
+    
+    // Determine the final payload
+    let finalPrefs = { essential: true, analytics: false, functional: false };
+    
+    if (consentGiven === true) {
+      finalPrefs = { essential: true, analytics: true, functional: true };
+    } else if (consentGiven === 'custom') {
+      finalPrefs = preferences;
+    }
 
-    // Gather metrics
-    const metrics = { ...getSystemInfo(), consentGiven };
+    localStorage.setItem("axiomrise_cookie_consent", JSON.stringify(finalPrefs));
 
-    // Send to backend analytics anonymously
-    try {
-      await fetch("/api/tracking", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(metrics),
-      });
-    } catch (e) {
-      console.error("Failed to sync analytics", e);
+    // Only gather analytics if the user allowed it
+    if (finalPrefs.analytics) {
+      const metrics = { ...getSystemInfo(), consentGiven };
+
+      // Send to backend analytics anonymously
+      try {
+        await fetch("/api/tracking", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(metrics),
+        });
+      } catch (e) {
+        console.error("Failed to sync analytics", e);
+      }
     }
   };
 
   if (!isVisible) return null;
 
   return (
-    <div className={styles.bannerContainer}>
-      <div className={styles.bannerContent}>
-        <div className={styles.infoWrapper}>
-          <Info size={24} className={styles.iconGold} />
-          <div className={styles.textWrapper}>
-            <h4>We Value Your Privacy & Experience</h4>
-            <p>
-              We use cookies and collect basic device analytics to improve our website performance, understand our audience, and provide a better consulting experience. By clicking "Accept All", you consent to our use of cookies and data tracking.
-            </p>
+    <>
+      <div className={styles.bannerContainer}>
+        <div className={styles.bannerContent}>
+          <div className={styles.infoWrapper}>
+            <Info size={24} className={styles.iconGold} />
+            <div className={styles.textWrapper}>
+              <h4>We Value Your Privacy & Experience</h4>
+              <p>
+                We use cookies to improve website performance, understand our audience, and provide a better consulting experience.
+              </p>
+            </div>
+          </div>
+          <div className={styles.btnGroup}>
+            <button onClick={() => setShowCustomize(true)} className={styles.declineBtn}>
+              Customize
+            </button>
+            <button onClick={() => handleAction(true)} className={styles.acceptBtn}>
+              Accept All
+            </button>
           </div>
         </div>
-        <div className={styles.btnGroup}>
-          <button onClick={() => handleAction(false)} className={styles.declineBtn}>
-            Decline
-          </button>
-          <button onClick={() => handleAction(true)} className={styles.acceptBtn}>
-            Accept All
-          </button>
-        </div>
       </div>
-    </div>
+
+      {showCustomize && (
+        <div className={styles.modalOverlay}>
+          <div className={styles.modalContent}>
+            <h3>Cookie Preferences</h3>
+            <p className={styles.modalDesc}>Configure how we collect and use your data.</p>
+            
+            <div className={styles.toggleGroup}>
+              <div className={styles.toggleRow}>
+                <div className={styles.toggleInfo}>
+                  <strong>Essential Cookies</strong>
+                  <p>Strictly necessary for running the website.</p>
+                </div>
+                <div className={`${styles.switch} ${styles.switchDisabled}`}>
+                  <div className={`${styles.slider} ${styles.sliderOn}`}></div>
+                </div>
+              </div>
+
+              <div className={styles.toggleRow}>
+                <div className={styles.toggleInfo}>
+                  <strong>Analytics & Tracking</strong>
+                  <p>Helps us analyze traffic and improve system UX.</p>
+                </div>
+                <div 
+                  className={styles.switch} 
+                  onClick={() => setPreferences({...preferences, analytics: !preferences.analytics})}
+                >
+                  <div className={`${styles.slider} ${preferences.analytics ? styles.sliderOn : ''}`}></div>
+                </div>
+              </div>
+
+              <div className={styles.toggleRow}>
+                <div className={styles.toggleInfo}>
+                  <strong>Functional Cookies</strong>
+                  <p>Remembers local preferences, UI states, and history.</p>
+                </div>
+                <div 
+                  className={styles.switch} 
+                  onClick={() => setPreferences({...preferences, functional: !preferences.functional})}
+                >
+                  <div className={`${styles.slider} ${preferences.functional ? styles.sliderOn : ''}`}></div>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.modalFooter}>
+              <button onClick={() => handleAction(false)} className={styles.declineBtn}>Decline All</button>
+              <button onClick={() => handleAction('custom')} className={styles.acceptBtn}>Save Preferences</button>
+            </div>
+          </div>
+        </div>
+      )}
+    </>
   );
 }

@@ -291,3 +291,27 @@
     font-size: 24px;
   }
 }
+
+/* ── Touch/Mobile: no hover available — permanently reveal images ── */
+@media (hover: none) {
+  /* Reveal images immediately (no tap needed) */
+  .bentoCard .revealImageWrapper {
+    transform: translateY(0) !important;
+    opacity: 1 !important;
+  }
+
+  /* Span-2 cards now stack to 1 col, so slide up not sideways */
+  .span2.bentoCard .revealImageWrapper {
+    transform: translateY(0) !important;
+  }
+
+  /* Push title text up so it's not covered by the image */
+  .bentoCard .cardContent {
+    transform: translateY(-24px);
+  }
+
+  /* Gold hover border always visible on touch */
+  .bentoCard {
+    border-color: rgba(201, 150, 44, 0.3);
+  }
+}

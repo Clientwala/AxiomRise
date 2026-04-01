@@ -58,7 +58,6 @@ export default function Services() {
               <div className={styles.tagPill}>{service.pill}</div>
               <h3>{service.title}</h3>
               <p className={styles.cardDesc}>{service.description}</p>
-              <a href={service.link} className={styles.cardLink}>Learn More &rarr;</a>
             </div>
           ))}
         </div>

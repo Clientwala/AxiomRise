@@ -12,11 +12,11 @@ export default function Hero() {
         <div className={styles.contentWrapper}>
           <h1 className={`${styles.heroHeading} animate-fade-in-up`} style={{ animationDelay: "100ms" }}>
             Empowering SMEs with <br />
-            <span className={styles.goldText}>Intelligent IT Solutions</span>
+            <span className={`${styles.goldText} ${styles.shimmerText}`}>Intelligent IT Solutions</span>
           </h1>
           
           <p className={`${styles.heroSubtext} animate-fade-in-up`} style={{ animationDelay: "300ms" }}>
-            We help SMEs and IT companies in Singapore and ASEAN modernize and secure their IT environment through practical, human-centered technology services.
+            Modernize and secure your infrastructure with practical, human-centered technology designed exclusively for growing businesses.
           </p>
           
           <div className={`${styles.buttonGroup} animate-fade-in-up`} style={{ animationDelay: "400ms" }}>
@@ -24,24 +24,21 @@ export default function Hero() {
             <a href="#contact" className={styles.secondaryBtn}>Talk to an Expert</a>
           </div>
           
-          <div className={`${styles.dividerContainer} animate-fade-in-up`} style={{ animationDelay: "500ms" }}>
-            <hr className={styles.goldDivider} />
-          </div>
-          
-          <div className={`${styles.trustIndicators} animate-fade-in-up`} style={{ animationDelay: "600ms" }}>
-            <div className={styles.trustItem}>
-              <Building2 size={16} />
-              <span>Singapore Incorporated</span>
+          {/* Glassmorphic Trust Badges Dock */}
+          <div className={`${styles.badgesDock} animate-fade-in-up`} style={{ animationDelay: "600ms" }}>
+            <div className={styles.glassBadge}>
+              <span className={styles.flagEmoji}>🇸🇬</span>
+              <span>Singapore HQ</span>
             </div>
-            <span className={styles.dotSeparator}>·</span>
-            <div className={styles.trustItem}>
-              <Globe2 size={16} />
-              <span>Serving ASEAN Region</span>
+            
+            <div className={styles.glassBadge}>
+              <Globe2 size={16} className={styles.badgeIconGolden} />
+              <span>ASEAN Network</span>
             </div>
-            <span className={styles.dotSeparator}>·</span>
-            <div className={styles.trustItem}>
-              <Users2 size={16} />
-              <span>SME-Focused Partner</span>
+            
+            <div className={styles.glassBadge}>
+              <Building2 size={16} className={styles.badgeIconGolden} />
+              <span>SME Focused</span>
             </div>
           </div>
         </div>

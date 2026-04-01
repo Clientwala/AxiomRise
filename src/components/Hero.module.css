@@ -84,6 +84,27 @@
   color: var(--accent);
 }
 
+.shimmerText {
+  background: linear-gradient(
+    90deg,
+    var(--accent) 0%,
+    #FFF8D6 20%,
+    var(--secondary) 40%,
+    var(--accent) 100%
+  );
+  background-size: 200% auto;
+  color: transparent;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: shine 4s linear infinite;
+}
+
+@keyframes shine {
+  to {
+    background-position: 200% center;
+  }
+}
+
 .heroSubtext {
   font-size: 18px;
   font-weight: 400;
@@ -138,40 +159,50 @@
   transform: scale(0.98);
 }
 
-.dividerContainer {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  margin-bottom: 30px;
-}
-
-.goldDivider {
-  border: none;
-  height: 1px;
-  background-color: rgba(201, 150, 44, 0.3);
-  width: 60px;
-}
-
-.trustIndicators {
+/* Glassmorphic Trust Badges */
+.badgesDock {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   justify-content: center;
   flex-wrap: wrap;
+  margin-top: 20px;
 }
 
-.trustItem {
+.glassBadge {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid rgba(255, 255, 255, 0.15); /* Sleek 3D edge */
+  padding: 12px 24px;
+  border-radius: 50px;
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 500;
+  font-size: 15px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+  cursor: default;
 }
 
-.dotSeparator {
+.glassBadge:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(201, 150, 44, 0.4);
+  box-shadow: 0 15px 40px rgba(201, 150, 44, 0.15);
+}
+
+.flagEmoji {
+  font-size: 20px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.4));
+}
+
+.badgeIconGolden {
   color: var(--secondary);
-  font-weight: bold;
 }
 
 .scrollIndicator {
@@ -210,11 +241,14 @@
   .primaryBtn, .secondaryBtn {
     width: 100%;
   }
-  .trustIndicators {
-    flex-direction: column;
-    gap: 10px;
+  .badgesDock {
+    flex-direction: column; 
+    width: 100%;
+    gap: 12px;
   }
-  .dotSeparator {
-    display: none;
+  
+  .glassBadge {
+    width: 100%;
+    justify-content: center;
   }
 }

@@ -9,13 +9,26 @@ import styles from "./Navbar.module.css";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [activeHash, setActiveHash] = useState("/#home");
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 50);
+
+      // ScrollSpy logic to determine active section
+      const sections = ['home', 'about', 'services', 'industries', 'contact'];
+      let current = "/#home";
+      for (const id of sections) {
+        const element = document.getElementById(id);
+        if (element && window.scrollY >= element.offsetTop - 150) {
+          current = "/#" + id;
+        }
+      }
+      setActiveHash(current);
     };
 
     window.addEventListener("scroll", handleScroll);
+    handleScroll(); // Initialization trigger
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -68,7 +81,7 @@ export default function Navbar() {
               key={link.name}
               href={link.href}
               onClick={(e) => handleScrollTo(e, link.href)}
-              className={styles.navLink}
+              className={`${styles.navLink} ${activeHash === link.href ? styles.activeLink : ''}`}
             >
               {link.name}
             </a>
