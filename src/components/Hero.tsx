@@ -4,16 +4,13 @@ import { Building2, Globe2, Users2 } from "lucide-react";
 export default function Hero() {
   return (
     <section id="home" className={styles.heroSection}>
-      <div className={styles.overlayPattern}></div>
+      <div className={styles.bgMotion}></div>
+      <div className={styles.overlayGradient}></div>
       <div className={`container ${styles.heroContainer}`}>
         
         {/* Animated content wrapper */}
         <div className={styles.contentWrapper}>
-          <div className={`${styles.pillBadge} animate-fade-in-up`} style={{ animationDelay: "100ms" }}>
-            <span className={styles.pillIcon}>✦</span> Singapore&apos;s Trusted IT Partner
-          </div>
-          
-          <h1 className={`${styles.heroHeading} animate-fade-in-up`} style={{ animationDelay: "200ms" }}>
+          <h1 className={`${styles.heroHeading} animate-fade-in-up`} style={{ animationDelay: "100ms" }}>
             Empowering SMEs with <br />
             <span className={styles.goldText}>Intelligent IT Solutions</span>
           </h1>

@@ -113,19 +113,24 @@
   color: var(--primary);
 }
 
-/* Approach Strip */
-.approachStrip {
+/* Approach Section 2-Column */
+.approachSection {
   background-color: var(--primary);
   width: 100%;
-  padding: 60px 0;
+  padding: 80px 0;
   margin-top: 40px;
 }
 
 .approachContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.approachContent {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
 }
 
 .approachLabel {
@@ -139,48 +144,57 @@
 
 .approachTitle {
   color: #fff;
-  font-size: 28px;
+  font-size: 32px;
   margin-bottom: 40px;
 }
 
-.stepsContainer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 30px;
-  width: 100%;
-}
-
-.step {
+.stepsList {
   display: flex;
   flex-direction: column;
+  gap: 24px;
+}
+
+.stepItem {
+  display: flex;
   align-items: center;
   gap: 16px;
-  max-width: 250px;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  border-left: 4px solid var(--secondary);
 }
 
 .stepNum {
-  width: 48px;
-  height: 48px;
+  width: 36px;
+  height: 36px;
   border-radius: 50%;
   background-color: var(--secondary);
   color: #fff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
+  flex-shrink: 0;
 }
 
 .stepText {
   color: #fff;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 600;
 }
 
-.stepArrow {
-  color: var(--secondary);
-  flex-shrink: 0;
+.approachVisual {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: -20px 20px 0px rgba(201, 150, 44, 0.2);
+}
+
+.isometricImg {
+  width: 100%;
+  height: auto;
+  display: block;
 }
 
 @media (max-width: 992px) {
@@ -189,12 +203,12 @@
     gap: 20px;
   }
   
-  .stepsContainer {
-    flex-direction: column;
-    gap: 40px;
+  .approachContainer {
+    grid-template-columns: 1fr;
   }
   
-  .stepArrow {
-    transform: rotate(90deg);
+  .approachVisual {
+    order: -1;
+    margin-bottom: 30px;
   }
 }

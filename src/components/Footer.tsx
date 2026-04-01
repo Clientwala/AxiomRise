@@ -26,11 +26,11 @@ export default function Footer() {
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Company</h4>
             <ul className={styles.linkList}>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#services">Services</a></li>
-              <li><a href="#industries">Industries</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="/#home">Home</a></li>
+              <li><a href="/#about">About Us</a></li>
+              <li><a href="/#services">Services</a></li>
+              <li><a href="/#industries">Industries</a></li>
+              <li><a href="/#contact">Contact Us</a></li>
             </ul>
           </div>
           
@@ -38,9 +38,9 @@ export default function Footer() {
           <div className={styles.col}>
             <h4 className={styles.colTitle}>Services</h4>
             <ul className={styles.linkList}>
-              <li><a href="#services">IT Resource Augmentation</a></li>
-              <li><a href="#services">IT Support Services</a></li>
-              <li><a href="#services">IT Managed Services</a></li>
+              <li><a href="/#services">IT Resource Augmentation</a></li>
+              <li><a href="/#services">IT Support Services</a></li>
+              <li><a href="/#services">IT Managed Services</a></li>
             </ul>
           </div>
           
@@ -63,9 +63,9 @@ export default function Footer() {
             © {new Date().getFullYear()} AxiomRise Pte. Ltd. All rights reserved.
           </div>
           <div className={styles.legalLinks}>
-            <a href="#">Privacy Policy</a>
+            <Link href="/privacy">Privacy Policy</Link>
             <span className={styles.dot}>·</span>
-            <a href="#">Terms of Service</a>
+            <Link href="/terms">Terms of Service</Link>
           </div>
         </div>
       </div>

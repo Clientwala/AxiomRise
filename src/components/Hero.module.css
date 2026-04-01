@@ -1,26 +1,38 @@
 .heroSection {
   position: relative;
   min-height: 100vh;
-  background-color: var(--primary);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  padding-top: 80px; /* Offset for navbar */
+  padding-top: 80px;
+  background-color: var(--primary);
 }
 
-/* Very fine dot-grid pattern using CSS radial-gradient to mimic SVG pattern at 5% opacity */
-.overlayPattern {
+.bgMotion {
+  position: absolute;
+  top: -5%;
+  left: -5%;
+  width: 110%;
+  height: 110%;
+  background: url('/asset/25860683_7081473.jpg') center/cover no-repeat;
+  z-index: 0;
+  animation: slowZoom 25s infinite alternate ease-in-out;
+}
+
+.overlayGradient {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
-  background-size: 30px 30px;
-  opacity: 0.5; /* The grid itself is 0.1 opacity, 0.5 of that is ~0.05 visually */
+  background: linear-gradient(rgba(10, 31, 68, 0.85), rgba(10, 31, 68, 0.95));
   z-index: 1;
-  pointer-events: none;
+}
+
+@keyframes slowZoom {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
 }
 
 .heroContainer {
@@ -60,8 +72,12 @@
 }
 
 .heroHeading {
+  font-size: 64px;
+  line-height: 1.1;
+  letter-spacing: -1px;
   color: #ffffff;
   margin-bottom: 24px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .goldText {

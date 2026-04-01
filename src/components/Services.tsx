@@ -1,5 +1,6 @@
 import styles from "./Services.module.css";
 import { Users, Headset, Server, ArrowRight } from "lucide-react";
+import Image from "next/image";
 
 export default function Services() {
   const services = [
@@ -59,33 +60,39 @@ export default function Services() {
         </div>
       </div>
       
-      {/* Our Approach Strip */}
-      <div className={`${styles.approachStrip} animate-fade-in-up`} style={{ animationDelay: "450ms" }}>
+      {/* Our Approach Layout */}
+      <div className={`${styles.approachSection} animate-fade-in-up`} style={{ animationDelay: "450ms" }}>
         <div className={`container ${styles.approachContainer}`}>
-          <div className={styles.approachHeader}>
+          <div className={styles.approachContent}>
             <span className={styles.approachLabel}>OUR APPROACH</span>
             <h3 className={styles.approachTitle}>We Start With Flexibility, Then Grow With You</h3>
+            
+            <div className={styles.stepsList}>
+              <div className={styles.stepItem}>
+                <div className={styles.stepNum}>1</div>
+                <div className={styles.stepText}>Flexible IT Resource Augmentation</div>
+              </div>
+              
+              <div className={styles.stepItem}>
+                <div className={styles.stepNum}>2</div>
+                <div className={styles.stepText}>Managed Operations</div>
+              </div>
+              
+              <div className={styles.stepItem}>
+                <div className={styles.stepNum}>3</div>
+                <div className={styles.stepText}>Cross-sell Opportunities</div>
+              </div>
+            </div>
           </div>
           
-          <div className={styles.stepsContainer}>
-            <div className={styles.step}>
-              <div className={styles.stepNum}>1</div>
-              <div className={styles.stepText}>Flexible IT Resource Augmentation</div>
-            </div>
-            
-            <ArrowRight className={styles.stepArrow} size={24} />
-            
-            <div className={styles.step}>
-              <div className={styles.stepNum}>2</div>
-              <div className={styles.stepText}>Managed Operations</div>
-            </div>
-            
-            <ArrowRight className={styles.stepArrow} size={24} />
-            
-            <div className={styles.step}>
-              <div className={styles.stepNum}>3</div>
-              <div className={styles.stepText}>Cross-sell Opportunities</div>
-            </div>
+          <div className={styles.approachVisual}>
+            <Image 
+              src="/asset/26764738_2109.i121.024.S.m005.c13.isometric devops illustration.jpg" 
+              alt="Isometric Devops Illustration" 
+              width={600} 
+              height={500} 
+              className={styles.isometricImg}
+            />
           </div>
         </div>
       </div>

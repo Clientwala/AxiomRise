@@ -20,17 +20,24 @@ export default function Navbar() {
   }, []);
 
   const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About Us", href: "#about" },
-    { name: "Services", href: "#services" },
-    { name: "Industries", href: "#industries" },
-    { name: "Contact Us", href: "#contact" },
+    { name: "Home", href: "/#home" },
+    { name: "About Us", href: "/#about" },
+    { name: "Services", href: "/#services" },
+    { name: "Industries", href: "/#industries" },
+    { name: "Contact Us", href: "/#contact" },
   ];
 
   const handleScrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const element = document.querySelector(href);
+
+    if (window.location.pathname !== "/") {
+      window.location.href = href;
+      return;
+    }
+
+    const targetId = href.replace('/', '');
+    const element = document.querySelector(targetId);
     if (element) {
       window.scrollTo({
         top: element.getBoundingClientRect().top + window.scrollY - 80,
@@ -44,7 +51,7 @@ export default function Navbar() {
       <div className={`container ${styles.navContainer}`}>
         
         {/* Left Side: Logo */}
-        <Link href="#home" onClick={(e) => handleScrollTo(e, "#home")} className={styles.logoWrapper}>
+        <Link href="/#home" onClick={(e) => handleScrollTo(e as unknown as React.MouseEvent<HTMLAnchorElement>, "/#home")} className={styles.logoWrapper}>
           <div className={styles.logoImageWrapper}>
             <Image src="/logo.png" alt="Axiom Rise Logo" width={150} height={150} unoptimized className={styles.logoImage} />
           </div>
@@ -67,8 +74,8 @@ export default function Navbar() {
             </a>
           ))}
           <a
-            href="#contact"
-            onClick={(e) => handleScrollTo(e, "#contact")}
+            href="/#contact"
+            onClick={(e) => handleScrollTo(e, "/#contact")}
             className={styles.ctaButton}
           >
             Get In Touch
@@ -98,8 +105,8 @@ export default function Navbar() {
           </a>
         ))}
         <a
-          href="#contact"
-          onClick={(e) => handleScrollTo(e, "#contact")}
+          href="/#contact"
+          onClick={(e) => handleScrollTo(e, "/#contact")}
           className={styles.mobileCtaButton}
         >
           Get In Touch

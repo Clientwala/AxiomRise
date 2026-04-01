@@ -105,10 +105,14 @@
 
 /* Banner Styles */
 .banner {
-  background: linear-gradient(135deg, var(--secondary), var(--accent));
+  position: relative;
+  background: 
+    linear-gradient(rgba(201, 150, 44, 0.85), rgba(10, 31, 68, 0.95)),
+    url('/asset/25877868_7088664.jpg') center/cover no-repeat fixed;
   border-radius: var(--radius-card);
   padding: 50px;
   box-shadow: 0 10px 30px rgba(201, 150, 44, 0.2);
+  color: #fff;
 }
 
 .bannerContent {
@@ -119,7 +123,7 @@
 }
 
 .bannerIcon {
-  color: var(--primary);
+  color: #fff;
   flex-shrink: 0;
 }
 
@@ -128,13 +132,13 @@
 }
 
 .bannerTitle {
-  color: var(--primary);
+  color: #fff;
   font-size: 28px;
   margin-bottom: 10px;
 }
 
 .bannerDesc {
-  color: var(--primary);
+  color: #fff;
   font-size: 18px;
   font-weight: 500;
   opacity: 0.9;
