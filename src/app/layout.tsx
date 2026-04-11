@@ -48,15 +48,6 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://axiomrise.sg',
   },
-  icons: {
-    icon: "/icon.png",
-    shortcut: "/icon.png",
-    apple: "/icon.png",
-    other: {
-      rel: 'apple-touch-icon-precomposed',
-      url: '/icon.png',
-    },
-  },
 };
 
 import CookieBanner from "@/components/CookieBanner";

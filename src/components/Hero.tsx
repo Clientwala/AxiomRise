@@ -24,23 +24,6 @@ export default function Hero() {
             <a href="#contact" className={styles.secondaryBtn}>Talk to an Expert</a>
           </div>
           
-          {/* Glassmorphic Trust Badges Dock */}
-          <div className={`${styles.badgesDock} animate-fade-in-up`} style={{ animationDelay: "600ms" }}>
-            <div className={styles.glassBadge}>
-              <span className={styles.flagEmoji}>🇸🇬</span>
-              <span>Singapore HQ</span>
-            </div>
-            
-            <div className={styles.glassBadge}>
-              <Globe2 size={16} className={styles.badgeIconGolden} />
-              <span>ASEAN Network</span>
-            </div>
-            
-            <div className={styles.glassBadge}>
-              <Building2 size={16} className={styles.badgeIconGolden} />
-              <span>SME Focused</span>
-            </div>
-          </div>
         </div>
       </div>
       
