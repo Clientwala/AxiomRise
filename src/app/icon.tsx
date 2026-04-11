@@ -27,7 +27,9 @@ export default async function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          padding: '0px', // No padding
+          borderRadius: '50%', // Restores the circular cut-off!
+          overflow: 'hidden',
+          padding: '0px',
         }}
       >
         <img
@@ -35,7 +37,7 @@ export default async function Icon() {
           style={{
             width: '100%',
             height: '100%',
-            objectFit: 'contain',
+            objectFit: 'cover', // Ensures the image stretches to fill the circle completely without blank space
           }}
           alt="AxiomRise Circular Logo"
         />
