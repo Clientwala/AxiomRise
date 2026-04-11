@@ -8,9 +8,9 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Axiom Rise | IT Consulting & Managed Services in Singapore",
-  description: "Axiom Rise is a trusted IT partner for SMEs in Singapore and ASEAN. We specialize in IT Resource Augmentation, Managed Services, and IT Helpdesk Support.",
-  keywords: ["IT Consulting Singapore", "Managed IT Services", "IT Resource Augmentation", "SME IT Support Singapore", "Cybersecurity Singapore", "Axiom Rise", "AxiomRise"],
+  title: "IT Solutions Singapore | IT Consulting & Managed Services - Axiom Rise",
+  description: "Axiom Rise is your trusted partner for advanced IT Solutions in Singapore. We specialize in Managed IT Services, Resource Augmentation, and comprehensive SME IT Support.",
+  keywords: ["IT Solution Singapore", "IT Solutions Singapore", "Axiom Rise", "AxiomRise", "IT Consulting Singapore", "Managed IT Services", "SME IT Support Singapore", "Advanced SEO"],
   authors: [{ name: "Axiom Rise Pte. Ltd." }],
   creator: "Axiom Rise",
   publisher: "Axiom Rise Pte. Ltd.",
@@ -29,24 +29,33 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_SG",
     url: "https://axiomrise.sg",
-    title: "Axiom Rise | IT Consulting & Managed Services",
-    description: "Empowering SMEs with Intelligent IT Solutions. IT Resource Augmentation, IT Support, and Managed Services tailored for you.",
+    title: "IT Solutions Singapore | IT Consulting & Managed Services - Axiom Rise",
+    description: "Empowering SMEs in Singapore with Intelligent IT Solutions. Advanced IT consulting, augmented resources, and reliable support from Axiom Rise.",
     siteName: "Axiom Rise",
     images: [{
-      url: "/logo.png",
+      url: "https://axiomrise.sg/logo.png",
       width: 800,
       height: 600,
-      alt: "Axiom Rise Logo"
+      alt: "Axiom Rise Identity Logo"
     }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Axiom Rise | IT Consulting & Managed Services",
-    description: "Empowering SMEs in Singapore with practical, human-centered technology services.",
-    images: ["/logo.png"],
+    title: "IT Solutions Singapore | Axiom Rise",
+    description: "Empowering SMEs in Singapore with intelligent, human-centered technology and IT solutions.",
+    images: ["https://axiomrise.sg/logo.png"],
   },
   alternates: {
     canonical: 'https://axiomrise.sg',
+  },
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+    other: {
+      rel: 'apple-touch-icon-precomposed',
+      url: '/icon.png',
+    },
   },
 };
 
@@ -57,9 +66,67 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const orgSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Axiom Rise Pte. Ltd.",
+    "alternateName": ["Axiom", "AxiomRise", "Axiom Rise SG"],
+    "url": "https://axiomrise.sg",
+    "logo": "https://axiomrise.sg/icon.png",
+    "image": "https://axiomrise.sg/icon.png",
+    "description": "Premium IT Solutions and Consulting Services for SMEs in Singapore.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Singapore",
+      "addressCountry": "SG"
+    },
+    "sameAs": [
+      "https://axiomrise.sg"
+    ]
+  };
+
+  const navSchema = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "itemListElement": [
+      {
+        "@type": "SiteNavigationElement",
+        "position": 1,
+        "name": "About Axiom Rise",
+        "url": "https://axiomrise.sg/#about"
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "position": 2,
+        "name": "IT Solutions & Services",
+        "url": "https://axiomrise.sg/#services"
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "position": 3,
+        "name": "Industries Supported",
+        "url": "https://axiomrise.sg/#industries"
+      },
+      {
+        "@type": "SiteNavigationElement",
+        "position": 4,
+        "name": "Contact Us",
+        "url": "https://axiomrise.sg/#contact"
+      }
+    ]
+  };
+
   return (
     <html lang="en" className={`${inter.variable}`}>
       <body>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(orgSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(navSchema) }}
+        />
         {children}
         <CookieBanner />
       </body>

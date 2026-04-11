@@ -12,11 +12,11 @@ export default function Hero() {
         <div className={styles.contentWrapper}>
           <h1 className={`${styles.heroHeading} animate-fade-in-up`} style={{ animationDelay: "100ms" }}>
             Empowering SMEs with <br />
-            <span className={`${styles.goldText} ${styles.shimmerText}`}>Intelligent IT Solutions</span>
+            <span className={`${styles.goldText} ${styles.shimmerText}`}>Premier IT Solutions in Singapore</span>
           </h1>
           
           <p className={`${styles.heroSubtext} animate-fade-in-up`} style={{ animationDelay: "300ms" }}>
-            Modernize and secure your infrastructure with practical, human-centered technology designed exclusively for growing businesses.
+            Modernize and secure your infrastructure with practical, human-centered IT services and consulting designed exclusively for growing businesses.
           </p>
           
           <div className={`${styles.buttonGroup} animate-fade-in-up`} style={{ animationDelay: "400ms" }}>
