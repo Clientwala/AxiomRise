@@ -23,7 +23,7 @@ export default async function Icon() {
           backgroundColor: '#ffffff', // Ensures a clean background
           borderRadius: '50%',
           overflow: 'hidden',
-          padding: '24px',
+          padding: '2px', // Minimal padding
         }}
       >
         <img
