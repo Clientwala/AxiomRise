@@ -27,10 +27,7 @@ export default async function Icon() {
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
-          backgroundColor: '#ffffff', // Ensures a clean background
-          borderRadius: '50%',
-          overflow: 'hidden',
-          padding: '2px', // Minimal padding
+          padding: '0px', // No padding
         }}
       >
         <img
